@@ -1,29 +1,29 @@
 # Karaoke Join
 
-Mit Karaoke Join können Gäste am Handy Songs für eine laufende Karaoke-Runde wünschen und die aktuelle Warteschlange sehen. Die Oberfläche ist auf Deutsch und Englisch verfügbar.
+Karaoke Join is the guest song request page for the [Karaoke project](https://github.com/david-x3d/karaoke). Guests can request songs from their phones and follow the live queue during a session. The page is available in English and German.
 
-## Einen Song wünschen
+## Request a song
 
-1. Scanne den QR-Code auf der Bühne, um die aktuelle Sitzung zu öffnen.
-2. Gib deinen Namen ein und suche nach einem Songtitel oder Interpreten.
-3. Tippe beim gewünschten Treffer auf **Hinzufügen**.
+1. Scan the QR code on the karaoke stage to join the current session.
+2. Enter your name and search by song title or artist.
+3. Tap **Add** next to the song you want to sing.
 
-Die Live-Warteschlange zeigt den aktuellen Song, die nächsten Songs und die Namen der Gäste, die sie gewünscht haben. Songwünsche sind verfügbar, sobald der Host Karaoke am PC geöffnet und Spotify verbunden hat. Wenn die Sitzung abgelaufen ist, scanne den aktuellen QR-Code auf der Bühne.
+The live queue shows the current song, upcoming songs, and who requested them. Song requests open when the host launches Karaoke and connects Spotify. If the session has ended, scan the current QR code on the stage.
 
-## Lokal starten
+## Run locally
 
-Starte im Repository einen statischen Webserver. Mit Python 3 geht das so:
+From the repository directory, start a static web server with Python 3.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Öffne anschließend <http://localhost:8000>. Ohne Sitzung zeigt die Seite den Hinweis auf den QR-Code. Für die Songsuche, Songwünsche und die Live-Warteschlange brauchst du eine gültige Sitzung mit erreichbarem Karaoke-Backend.
+Open <http://localhost:8000>. Without an active session link, the page prompts you to scan the stage QR code. Song search, requests, and the live queue require a valid session and a reachable Karaoke backend.
 
-## Hosting und Anbindung
+## Hosting and integration
 
-Das Frontend besteht aus HTML, CSS und JavaScript und wird ohne Build-Schritt auf GitHub Pages ausgeliefert. Der Einladungslink übergibt die Adresse der Sitzung im URL-Fragment. Die Seite kann auch direkt unter dem Sitzungspfad `/join/<sitzung>/` bereitgestellt werden.
+The frontend uses HTML, CSS, and JavaScript and runs on GitHub Pages without a build step. The invitation link carries the session address in its URL fragment. The Karaoke backend can also serve the page directly at `/join/<session>/`.
 
-Die Songsuche und Songwünsche laufen per `POST` über `api` relativ zur Sitzung. Die Warteschlange wird per `GET` über `queue` geladen und regelmäßig aktualisiert, solange die Seite sichtbar ist. Das Backend wird vom Karaoke-Host bereitgestellt.
+The page sends searches and song requests to the session's `api` endpoint via `POST`. It refreshes the live queue from the `queue` endpoint via `GET` while the page is visible.
 
-[Karaoke Join auf GitHub Pages](https://david-x3d.github.io/karaoke-join/)
+[Open Karaoke Join on GitHub Pages](https://david-x3d.github.io/karaoke-join/)
